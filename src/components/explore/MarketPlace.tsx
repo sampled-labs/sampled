@@ -22,13 +22,17 @@ export const MarketPlace = () => {
         </p>
 
         <div className="mt-5 md:mt-10">
-          <div>
+        <div>
+          {(!isLoading && displayedSamples.length === 0) ? (
+            <p className="text-center text-grey-200">No samples found.</p>
+          ) : (
             <SampleList
               title={id && id.toLowerCase() !== "all" ? `${id} samples` : "Samples"}
               data={displayedSamples}
               isLoading={isLoading}
             />
-          </div>
+          )}
+        </div>
         </div>
       </div>
     </div>
